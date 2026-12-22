@@ -245,7 +245,8 @@ Nicht geeignet: Unsplash und Pexels haben keine echte Geosuche, Panoramio ist ei
 Die Seite liegt als statischer Export auf GitHub Pages:
 <https://furtano.github.io/geos/>
 
-Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus. Der Workflow baut mit
+Jeder Push auf `main` löst `.github/workflows/deploy.yml` aus. Der Workflow ersetzt den Branch
+`gh-pages`, den GitHub Pages ausliefert, durch die neu gebaute Seite. Er baut mit
 `GITHUB_PAGES=true`; nur dann setzt `next.config.ts` `output: "export"` und den `basePath`
 `/geos`. Lokal bleibt alles beim normalen `next dev` ohne basePath.
 
