@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import AccessibilityNearby from "./AccessibilityNearby";
 import {
   aqiLabel,
   fetchAirQuality,
@@ -486,7 +485,6 @@ export default function OsmLinkForm() {
           Bitte gültige Koordinaten eingeben.
         </p>
       )}
-      <AccessibilityNearby lat={latNum} lon={lonNum} enabled={isValid} />
       <StreetPhotos lat={latNum} lon={lonNum} enabled={isValid} />
       <TransitDepartures lat={latNum} lon={lonNum} enabled={isValid} />
       <StationElevators lat={latNum} lon={lonNum} enabled={isValid} />

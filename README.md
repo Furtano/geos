@@ -16,7 +16,6 @@ Export auf GitHub Pages und hat deshalb keine serverseitigen Routen.
 | [Photon](https://photon.komoot.io) (komoot, OSM-Daten) | Straßen und Hausnummern beim Tippen | `GET photon.komoot.io/api/?q=…&lang=de&limit=10&lat=…&lon=…` |
 | [Open-Meteo](https://open-meteo.com) | Aktuelles Wetter und Vorhersage für 6 Tage | `GET api.open-meteo.com/v1/forecast?latitude=…&longitude=…&current_weather=true&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=7` |
 | [Open-Meteo](https://open-meteo.com) Air Quality | UV-Index, Luftqualität (EAQI) und Pollen | `GET air-quality-api.open-meteo.com/v1/air-quality?latitude=…&longitude=…&current=european_aqi,uv_index,alder_pollen,birch_pollen,grass_pollen,mugwort_pollen,olive_pollen,ragweed_pollen&timezone=auto` |
-| [Overpass API](https://overpass-api.de) (OpenStreetMap) | Rollstuhlgerechte Orte, Toiletten und Defibrillatoren in der Nähe | `POST overpass-api.de/api/interpreter` mit `data=[out:json];(nwr(around:…)["wheelchair"]["name"][~"^(amenity\|shop\|tourism\|leisure\|healthcare)$"~"."];nwr(around:…)["amenity"="toilets"];nwr(around:…)["emergency"="defibrillator"];);out center tags qt;`, ersatzweise `overpass.private.coffee` |
 | [DB FaSta](https://developers.deutschebahn.com/db-api-marketplace/apis/product/fasta) | Funktionieren die Aufzüge an DB-Bahnhöfen? | `GET apis.deutschebahn.com/db-api-marketplace/apis/fasta/v2/facilities?type=ELEVATOR&area=lon1,lat1,lon2,lat2`, danach `GET …/stations/{stationnumber}` für den Namen; Header `DB-Client-Id` und `DB-Api-Key` |
 | [Transitous](https://transitous.org) ([MOTIS](https://github.com/motis-project/motis)) | Haltestellen und Abfahrten, deutschlandweit, mit Rollstuhl-Angabe je Fahrt | `GET api.transitous.org/api/v1/map/stops?min=…&max=…` für Haltestellen in einer Bounding-Box, danach `GET …/api/v1/stoptimes?stopId=…&n=…&radius=…` für die Abfahrten |
 | [Wikipedia](https://de.wikipedia.org) (MediaWiki API) | Fotos von Orten in der Umgebung | `GET de.wikipedia.org/w/api.php?action=query&generator=geosearch&ggscoord=…&prop=pageimages\|coordinates&colimit=max&pithumbsize=1024` |
@@ -80,17 +79,6 @@ Hinweise zur Nutzung:
   sind die Werte `null` und die Angabe entfällt. Einstufungen: EAQI nach EEA, UV nach WHO,
   Pollen grob nach DWD-Stufen (unter 10 gering, unter 50 mäßig, sonst stark). Bei den Tagen
   der Vorhersage steht „Glätte möglich“ ab Tiefstwert 1 °C und „Hitze“ ab Höchstwert 30 °C.
-- **Barrierefreiheit in der Nähe** (`app/AccessibilityNearby.tsx`) fragt Overpass einmal für
-  alles ab: Orte mit `wheelchair` im Umkreis von 400 m (nur bekannte Ortsarten und Geschäfte,
-  sonst landen Wartehäuschen und Bänke darin), Toiletten und Defibrillatoren im Umkreis von
-  1 km. Overpass ist launisch: mal 502/504 sofort, mal 30 s Antwortzeit, und nur zwei
-  gleichzeitige Abfragen je Nutzer. Deshalb 800 ms Verzögerung (abgebrochene Abfragen laufen
-  auf dem Server weiter) und ein zweiter Server als Ersatz. Ohne Browser-Header (`Origin`,
-  `Referer`) antwortet overpass-api.de mit 406, im Browser ist das kein Problem. Der Link
-  „Auf Wheelmap ergänzen“ zeigt auf die Kartenposition, weil Wheelmap curl aussperrt und das
-  Format für Links auf einzelne Orte nicht geprüft werden konnte. Stabiler und schneller wäre
-  [accessibility.cloud](https://www.accessibility.cloud) von Sozialhelden, braucht aber einen
-  App-Token.
 - **Aufzüge an Bahnhöfen** (`app/StationElevators.tsx`) nutzt DB FaSta, nur DB-Bahnhöfe, keine
   U-Bahn. Zugangsdaten: Konto im [DB API Marketplace](https://developers.deutschebahn.com),
   Anwendung anlegen, API „FaSta – Station Facilities Status“ abonnieren (kostenloser Plan).
