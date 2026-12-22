@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light *)) {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+    color-scheme: dark;
+  }
+}
+
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
+}
+
+html {
+  font-size: 84%;
+}
+
+/* Hoher Kontrast (Schalter oben rechts): Die Grautöne für Text und Rahmen werden im hellen
+   Modus schwarz, im dunklen weiß. Tailwind liest Farben aus diesen Variablen. */
+html.high-contrast {
+  --color-zinc-400: #000;
+  --color-zinc-500: #000;
+  --color-zinc-600: #000;
+  --color-zinc-700: #000;
+  --color-zinc-800: #000;
+  --color-zinc-900: #000;
+}
+
+html.high-contrast.dark {
+  --color-zinc-100: #fff;
+  --color-zinc-200: #fff;
+  --color-zinc-300: #fff;
+  --color-zinc-400: #fff;
+  --color-zinc-500: #fff;
+  --color-zinc-600: #fff;
+}
+
+@media (prefers-color-scheme: dark) {
+  html.high-contrast:not(.light) {
+    --color-zinc-100: #fff;
+    --color-zinc-200: #fff;
+    --color-zinc-300: #fff;
+    --color-zinc-400: #fff;
+    --color-zinc-500: #fff;
+    --color-zinc-600: #fff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 2px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) :focus-visible {
+    outline-color: #93c5fd;
+  }
+}
+
+.dark :focus-visible {
+  outline-color: #93c5fd;
+}
+
+/* Rasterkacheln im Dark Mode (nur ohne WebGL, sonst kommt der dunkle Stil von OpenFreeMap):
+   OSM bietet keine dunklen Kacheln, deshalb werden sie per Filter invertiert. hue-rotate dreht
+   die Farben zurück, damit Wasser blau und Parks grün bleiben. Nur die Kacheln, nicht die Nadel. */
+.location-map .osm-tiles {
+  @variant dark {
+    filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+  }
+}
+
+.location-map.leaflet-container {
+  @variant dark {
+    background: #262626;
+  }
+}
+
+.location-map .leaflet-bar a {
+  @variant dark {
+    background: #1f1f1f;
+    color: #ededed;
+    border-color: #525252;
+  }
+}
+
+.location-map .leaflet-bar a:hover {
+  @variant dark {
+    background: #333333;
+  }
+}
+
+.location-map.leaflet-container .leaflet-control-attribution {
+  @variant dark {
+    background: rgb(0 0 0 / 0.75);
+    color: #d4d4d4;
+  }
+}
+
+.location-map.leaflet-container .leaflet-control-attribution a {
+  @variant dark {
+    color: #93c5fd;
+  }
+}
